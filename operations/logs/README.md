@@ -6,7 +6,7 @@
 - 失败日志：`fail-YYYYMMDD-<任务名>.md`；同日同任务多次失败追加段落，不覆盖。
 - 单任务暂停：`pause-<任务名>.md`（原因/时间/恢复条件，恢复须用户确认）。
 - 干跑日志：`dryrun-YYYYMMDD.md`。
-- 全局暂停开关在上级目录：`~/workspace/toutiao/PAUSED`（存在即全停）。
+- 全局暂停开关在上级目录：`operations/PAUSED`（存在即全停）。
 
 ## 失败日志格式（每条必填）
 

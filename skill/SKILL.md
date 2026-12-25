@@ -5,7 +5,7 @@ description: 今日头条「财商明白局」运营总入口：普通人财经�
 
 # 今日头条运营 Skill（财商明白局）
 
-依据：`~/workspace/toutiao/stage1-audit-20261225.md` §4 整合方案（2026-12-25）。用户决策不可改，冲突时以本文件「用户决策」为准并向用户报告。
+依据：`operations/stage1-audit-20261225.md` §4 整合方案（2026-12-25）。路径约定（2026-12-25 整改）：本仓库内 Skill 在 `skill/`、台账在 `operations/`；部署到本机时 skill/ → `~/workspace/custom-skills/local-toutiao-ops/`、operations/ → `~/workspace/toutiao/`，文中相对路径按仓库结构书写。用户决策不可改，冲突时以本文件「用户决策」为准并向用户报告。
 
 ## 用户决策（2026-12-25，不可改）
 
@@ -14,7 +14,7 @@ description: 今日头条「财商明白局」运营总入口：普通人财经�
 3. 边界：财商常识 / 家庭财务 / 商业现象解读。无资质不荐股、不投资建议、不金融产品营销。
 4. 不用反检测、绕过限制、违规内部接口；不导出 Cookie 明文；不用第三方 Playwright+stealth 脚本。
 5. 登录态只存受保护浏览器会话（Muse 云浏览器），不落文件、不进 GitHub、不进日志。
-6. 不付费、不扩大授权；生图等烧额度动作动手前报价。暂不建真实 cron（见 `~/workspace/toutiao/automation/cron-draft.md`）。
+6. 不付费、不扩大授权；生图等烧额度动作动手前报价。暂不建真实 cron（见 `operations/automation/cron-draft.md`）。
 
 ## 定位
 
@@ -23,8 +23,8 @@ description: 今日头条「财商明白局」运营总入口：普通人财经�
   - A 普通人财商：存款利息、信用卡分期真实成本、负债顺序等工具型常识。
   - B 财经商业解读：企业涨价/关店、行业变化、消费现象的事实解读（资质风险最高，见 compliance.md）。
   - C 家庭经济与财富认知：家庭收支结构、养老储备、风险意识。
-- 节奏（试运营）：每天 1 篇图文 + 1 条微头条（微头条只引流，不计入 A/B/C 对比样本）。
-- 篇幅同档 1500–2000 字、配图 3–5 张、标题同公式族、发布时间同档，保证三方向可比（审计 §5.4）。
+- 节奏（首轮）：每天 1 篇图文；微头条首轮暂停（防引流污染 A/B/C 对比，恢复须用户批准，见 operations/experiment-design.md）。
+- 篇幅同档 1200–1600 字、配图 3–5 张、标题同公式族、发布时间同档，保证三方向可比（审计 §5.4）。
 
 ## 红线（任一命中即停，不写/不发）
 
@@ -39,7 +39,7 @@ description: 今日头条「财商明白局」运营总入口：普通人财经�
 
 ## 流程（每篇）
 
-1. 选题：从 `~/workspace/toutiao/topics/` 取已评分选题，过合规边界与风险分级 → `references/topic-research.md`。
+1. 选题：从 `operations/topics/` 取已评分选题，过合规边界与风险分级 → `references/topic-research.md`。
 2. 任务单：填 `templates/article-draft.md` 的 brief 段（观点/事实清单/来源/风险）。
 3. 写作+质检：原创写作，关键数据核对可靠来源并留出处，质检评分 → `references/content-production.md`。
 4. 配图：封面+正文图，文字逐字核对 → `references/image-layout.md`。
@@ -47,8 +47,8 @@ description: 今日头条「财商明白局」运营总入口：普通人财经�
 6. 用户确认门禁（前 10 篇）：把标题+正文+封面+检查单交用户，用户明确确认后才发布；用户改稿则回第 3 步，重新确认。
 7. 发布：云浏览器正常操作后台（标题→正文→封面→AI 声明→预览→发布→内容管理页验证）→ `references/publish-management.md`。写 `publish-log.csv`。
 8. 评论：每日监测，常规回复、敏感转交 → `references/comment-ops.md`。
-9. 数据：发布后 24h/72h/7d 三时点抄录后台数据进 `metrics.csv` → `references/data-analysis.md`。
-10. 复盘：周报对比三方向 → `~/workspace/toutiao/weekly/`；月评估定主方向。
+9. 数据：发布后 24h/72h 辅助、7d 主要观察点抄录后台数据进 `metrics.csv` → `references/data-analysis.md` 与 `operations/experiment-design.md`。
+10. 复盘：周报对比三方向 → `operations/weekly/`；月评估定主方向。
 
 ## 前 10 篇逐篇确认门禁
 
@@ -68,13 +68,13 @@ description: 今日头条「财商明白局」运营总入口：普通人财经�
 
 ## 暂停总开关
 
-- 开关文件：`~/workspace/toutiao/PAUSED`（存在即全停）。用户说「暂停头条」→ 建此文件并在 logs/ 记一行；用户说「恢复」→ 删除并记录。
+- 开关文件：`operations/PAUSED`（存在即全停）。用户说「暂停头条」→ 建此文件并在 logs/ 记一行；用户说「恢复」→ 删除并记录。
 - 每个自动化任务启动第一步先查此文件；存在则只写一行日志退出。
-- 单任务暂停：在 `~/workspace/toutiao/logs/` 写 `pause-<任务名>.md`（原因/时间/恢复条件），恢复须用户确认。
+- 单任务暂停：在 `operations/logs/` 写 `pause-<任务名>.md`（原因/时间/恢复条件），恢复须用户确认。
 
 ## 失败日志
 
-- 位置：`~/workspace/toutiao/logs/`，格式见该目录 README。每次失败必记：时间、任务、步骤、现象、已尝试、影响、待谁处理。
+- 位置：`operations/logs/`，格式见该目录 README。每次失败必记：时间、任务、步骤、现象、已尝试、影响、待谁处理。
 - 日志不含密码、验证码、Cookie、身份证信息；截图只作附件回传用户，不落敏感信息。
 
 ## 登录态安全
@@ -87,5 +87,5 @@ description: 今日头条「财商明白局」运营总入口：普通人财经�
 
 - references/：topic-research 选题研究、content-production 内容生产、image-layout 配图排版、publish-management 发布管理、comment-ops 评论运营、data-analysis 数据分析、compliance 合规红线。
 - templates/：topic-card 选题卡、article-draft 文章稿、publish-checklist 发布检查单。
-- 台账：`~/workspace/toutiao/`（topics/ content/ weekly/ logs/ automation/ publish-log.csv metrics.csv）。
-- 自动化定义与干跑：`~/workspace/toutiao/automation/`、`logs/dryrun-20261225.md`；cron 仅草案，未创建。
+- 台账：`operations/`（topics/ content/ weekly/ logs/ automation/ publish-log.csv metrics.csv）。
+- 自动化定义与干跑：`operations/automation/`、`logs/dryrun-20261225.md`；cron 仅草案，未创建。

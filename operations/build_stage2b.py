@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 import os, textwrap
 from PIL import Image, ImageDraw, ImageFont
+# 已作废（2026-12-25 整改）：阶段二一次性生成脚本，内含旧版全文，重跑会覆盖整改稿件。禁止运行。
+import sys as _sys; print("已作废：禁止运行 build_stage2b.py", file=_sys.stderr); _sys.exit(2)
 
 BASE=os.path.expanduser("~/workspace/toutiao")
 TOP=os.path.join(BASE,"topics"); CON=os.path.join(BASE,"content"); COV=os.path.join(CON,"covers")

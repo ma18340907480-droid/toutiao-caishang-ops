@@ -1,0 +1,16 @@
+# 凭据与登录态：永不入库
+*.env
+.env*
+*cookie*
+*cookies*
+*storage-state*
+*session*
+*.pem
+*.key
+# 运行时状态与本地日志（正式台账 CSV 与干跑/失败日志按规则入库，运行流水不入库）
+operations/PAUSED
+operations/logs/run-*.md
+operations/logs/pause-*.md
+__pycache__/
+*.pyc
+.DS_Store
